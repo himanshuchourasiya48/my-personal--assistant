@@ -224,7 +224,7 @@ class VoiceOverlay:
             138,
             25,
             anchor=tk.W,
-            text="ATLAS  /  VOICE ASSISTANT",
+            text="JIYA  /  VOICE ASSISTANT",
             fill="#9da9ff",
             font=("Segoe UI", 8, "bold"),
         )

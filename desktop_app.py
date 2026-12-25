@@ -192,7 +192,7 @@ class AssistantDesktopApp:
         self.custom_wake_model_path: str | None = None
         self.wake_threshold = voice_io.DEFAULT_WAKE_THRESHOLD
         self._voice_wake_listener: voice_io.WakeWordListener | None = None
-        self._voice_mode_enabled = True
+        self._voice_mode_enabled = False
         self._wake_resume_after_ptt = False
         self._wake_resume_after_mute = False
         self._wake_resume_after_response = False
@@ -274,13 +274,19 @@ class AssistantDesktopApp:
 
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         self.root.after(50, self._drain_ui_queue)
-        started, wake_status = self._start_voice_wake()
-        self._append_system(
-            wake_status if started else f"Wake-by-name is off: {wake_status}"
-        )
+        if self._voice_mode_enabled:
+            started, wake_status = self._start_voice_wake()
+            self._append_system(
+                wake_status if started else f"Wake-by-name is off: {wake_status}"
+            )
+        else:
+            self._append_system(
+                "Hands-free voice is off until a matching Hey Jiya wake model is selected. "
+                "Typed input and Talk remain available."
+            )
 
     def _setup_window(self) -> None:
-        self.root.title("Personal AI Assistant")
+        self.root.title("Jiya - Personal AI Assistant")
         self.root.configure(bg=BG_DARK)
         self._apply_window_geometry(overlay=True)
 
@@ -316,7 +322,9 @@ class AssistantDesktopApp:
         self.shortcut_var = tk.StringVar(value="Ctrl+Shift+Space")
         tk.Label(top, textvariable=self.shortcut_var, fg=FG_MUTED, bg=BG_PANEL, font=("Segoe UI", 8)).pack(side=tk.LEFT)
 
-        self.voice_wake_status_var = tk.StringVar(value="Voice: On")
+        self.voice_wake_status_var = tk.StringVar(
+            value="Voice: On" if self._voice_mode_enabled else "Voice: off"
+        )
         tk.Label(
             top,
             textvariable=self.voice_wake_status_var,
@@ -326,10 +334,10 @@ class AssistantDesktopApp:
         ).pack(side=tk.LEFT, padx=(8, 3))
         self.voice_wake_btn = tk.Button(
             top,
-            text="Voice: On",
+            text="Voice: On" if self._voice_mode_enabled else "Voice: Off",
             command=self.toggle_voice_wake,
-            bg=BG_INPUT,
-            fg=FG_TEXT,
+            bg=DANGER if self._voice_mode_enabled else BG_INPUT,
+            fg="white" if self._voice_mode_enabled else FG_TEXT,
             relief=tk.FLAT,
             padx=6,
             pady=2,
@@ -602,6 +610,15 @@ class AssistantDesktopApp:
     def _start_voice_wake(self) -> tuple[bool, str]:
         if self.recorder.muted:
             return False, "Microphone is muted."
+        if (
+            self.wake_model_name == voice_io.DEFAULT_WAKE_MODEL
+            and not self.custom_wake_model_path
+        ):
+            return (
+                False,
+                "The bundled Hey Jarvis model does not detect Jiya. Select a matching "
+                "custom ONNX wake model before enabling hands-free Jiya.",
+            )
         if self._assistant_speaking:
             self._wake_resume_after_response = True
             return True, "Voice mode will resume after assistant speech."

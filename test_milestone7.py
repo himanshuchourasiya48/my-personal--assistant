@@ -349,6 +349,17 @@ class Milestone7Tests(unittest.TestCase):
             local_files_only=True,
         )
 
+    def test_jiya_does_not_start_with_the_hey_jarvis_model(self) -> None:
+        app = desktop_app.AssistantDesktopApp.__new__(desktop_app.AssistantDesktopApp)
+        app.recorder = SimpleNamespace(muted=False)
+        app.wake_model_name = voice_io.DEFAULT_WAKE_MODEL
+        app.custom_wake_model_path = None
+        with patch.object(voice_io, "WakeWordListener") as listener:
+            started, status = app._start_voice_wake()
+        self.assertFalse(started)
+        self.assertIn("does not detect Jiya", status)
+        listener.assert_not_called()
+
     def test_hinglish_transcription_uses_language_autodetection(self) -> None:
         recorder = voice_io.PushToTalkRecorder()
         model = Mock()

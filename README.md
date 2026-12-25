@@ -1,4 +1,4 @@
-# Personal AI Assistant
+# Jiya - Personal AI Assistant
 
 Windows desktop assistant with local Ollama chat and vision, screen guidance,
 voice input/output, desktop actions, and optional online, Gmail, WhatsApp export,
@@ -63,16 +63,18 @@ and the Windows input level.
 
 ## Hands-free voice mode
 
-Voice mode starts with **Hey Jarvis** enabled. Use **Voice: On/Off** to control
-the wake listener and **Mute** to disable microphone capture; **Mic setup**
-selects the input device and adjusts the wake-confidence threshold. The status
-indicator reports waiting, listening, processing, speaking, and muted states.
-The listener keeps only a short rolling buffer in memory, captures up to 12
-seconds of command audio, and stops after about one second of silence. If no
-command follows the wake word, it returns to waiting. Wake detection pauses
-during assistant speech and resumes afterward.
+The assistant is named **Jiya**. Hands-free wake listening starts **off** until
+a matching **Hey Jiya** model is selected; changing the display name does not
+change what the bundled detector recognizes. Typed input and **Talk** remain
+available. Use **Voice: On/Off** to control a selected wake listener and
+**Mute** to disable microphone capture; **Mic setup** selects the input device
+and adjusts the wake-confidence threshold. The status indicator reports
+waiting, listening, processing, speaking, and muted states. The listener keeps
+a short rolling buffer in memory, captures up to 12 seconds of command audio,
+and stops after about one second of silence. Wake detection pauses during
+assistant speech and resumes afterward.
 
-The non-activating **Atlas** voice panel appears on wake without taking focus
+The non-activating **Jiya** voice panel appears on wake without taking focus
 from the app you are using. Use **Test wake animation** to preview the simulated
 listening/thinking/speaking/dismissal sequence without a microphone. In
 **Wake word**, enable fade-only motion; Windows reduced-motion preferences also
@@ -85,7 +87,7 @@ The multilingual Whisper `small` model auto-detects English and Hindi for
 commands, including Hinglish such as **“kal ka reminder dikhao.”**
 
 Changing the wake phrase is not just a nickname change: the detector needs a
-matching model. To add **Hey Atlas**, train an openWakeWord model for that
+matching model. To add **Hey Jiya**, train an openWakeWord model for that
 phrase using the project's official [training guide](https://github.com/dscripka/openWakeWord#training-new-models),
 export it as an ONNX model, then choose **Wake word → Custom ONNX model** and
 select the `.onnx` file. Keep that model file at its selected path. All
