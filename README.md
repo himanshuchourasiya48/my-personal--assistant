@@ -119,6 +119,23 @@ message and confirm before the app saves a draft.
 The Gmail refresh token is stored under `%LOCALAPPDATA%\PersonalAssistant`.
 Remove the app's access from Google Account security settings to revoke it.
 
+## WhatsApp export
+
+In WhatsApp, export a chat as a **text-only** `.txt` file, then choose
+**WhatsApp Export** in the assistant. It summarizes the conversation locally
+with Ollama; you can instead ask it to draft a reply to the latest message.
+Exports are limited to 10 MB. The assistant does not connect to WhatsApp and
+never sends the drafted reply.
+
+## Web summaries and downloads
+
+Choose **Web / Download**, enter an HTTPS URL, then select summarize, download,
+or cancel. Page summaries accept HTML or plain text up to 2 MB; scripts do not
+run, and page text is summarized locally rather than sent to Online AI.
+Downloads are limited to 50 MB and require reviewing both the URL and save
+destination. The assistant will not open or execute downloaded files. Existing
+files are only replaced after a separate confirmation.
+
 ## Checks
 
 ```powershell
