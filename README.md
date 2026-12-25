@@ -1,7 +1,8 @@
 # Personal AI Assistant
 
 Windows desktop assistant with local Ollama chat and vision, screen guidance,
-voice input/output, desktop actions, and optional online/Gmail integrations.
+voice input/output, desktop actions, and optional online, Gmail, WhatsApp export,
+and reviewed web integrations.
 
 ## Install
 
