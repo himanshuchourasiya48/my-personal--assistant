@@ -87,11 +87,33 @@ The multilingual Whisper `small` model auto-detects English and Hindi for
 commands, including Hinglish such as **“kal ka reminder dikhao.”**
 
 Changing the wake phrase is not just a nickname change: the detector needs a
-matching model. To add **Hey Jiya**, train an openWakeWord model for that
-phrase using the project's official [training guide](https://github.com/dscripka/openWakeWord#training-new-models),
-export it as an ONNX model, then choose **Wake word → Custom ONNX model** and
-select the `.onnx` file. Keep that model file at its selected path. All
-microphone audio and transcription stay local by default; when Online AI is
+matching model. The bundled models do not recognize **Hey Jiya**, but you do
+not need to record your voice to make one. openWakeWord can train a model from
+generated speech.
+
+To create and use a **Hey Jiya** model:
+
+1. Open the official [quick custom-model training notebook in Google Colab](https://colab.research.google.com/drive/1q1oe2zOyZp7UsB3jJiQ1IFn8z5YfjwEb?usp=sharing).
+   Training needs an internet connection and a Google account. It generates
+   synthetic speech from the wake phrase; it does not need your microphone
+   recordings. Do not upload recordings, API keys, or other personal data.
+2. In **Step 1**, replace the sample `target_word` text with `hey_jiya` and
+   run that step. Listen to the generated pronunciation; adjust the spelling
+   if needed.
+3. From the **Runtime** menu, select **Run all** and leave the notebook open.
+   When training finishes (the notebook estimates roughly 30–60 minutes), it
+   downloads the generated `.onnx` model to your computer. The notebook's
+   training data has mixed licenses; treat the resulting model as for
+   non-commercial personal use.
+4. In Jiya, open **Wake word → Custom ONNX model → Browse** and select the
+   downloaded model. Leave it at that location so Jiya can find it next time.
+5. Turn **Voice** on. To test the model before connecting it to Jiya, run
+   `.\.venv\Scripts\python.exe wake_word_test.py --model "C:\path\to\hey_jiya.onnx" --download --listen`
+   from PowerShell in the project folder, replacing the path with where you
+   saved the model. Say **Hey Jiya** and press Ctrl+C to stop the test.
+
+After you download the model, wake detection and command transcription run
+locally. All microphone audio stays on your PC by default; when Online AI is
 enabled, only the recognized text request (not the audio) may be sent to the
 provider.
 
